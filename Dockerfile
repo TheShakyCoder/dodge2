@@ -1,9 +1,9 @@
 # BUILD STAGE
-FROM node:22-alpine AS build
+FROM oven/bun:alpine AS build
 WORKDIR /app
 
 # Copy package files
-COPY package.json package-lock.json* ./
+COPY package.json bun.lock* ./
 RUN bun install
 
 # Copy source files
